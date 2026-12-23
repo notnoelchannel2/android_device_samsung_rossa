@@ -1,0 +1,15 @@
+<manifest>
+  <project path="device/samsung/gprimelte-common" name="Galaxy-MSM8916/android_device_samsung_gprimelte-common" remote="github" revision="7815a3ca91110b6ca72c418e63e367bd5a41e0c8" upstream="refs/heads/cm-14.1" />
+  <project path="vendor/samsung" name="Galaxy-MSM8916/proprietary_vendor_samsung" remote="github" revision="736c21cca70f5ac044fdac1b6e02d0e948c17da2" upstream="refs/heads/cm-14.1" />
+  <project path="device/qcom/common" name="LineageOS/android_device_qcom_common" remote="github" revision="d1dacc6c79481f2f1e720a2cb14401a3593c4e26" upstream="refs/heads/cm-14.1" />
+  <project path="device/samsung/qcom-common" name="LineageOS/android_device_samsung_qcom-common" remote="github" revision="538177da9663874a6ec25414963f48f615012126" upstream="refs/heads/cm-14.1" />
+  <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" remote="github" revision="91189cf1eb80260058abb925a4ea241981d98571" upstream="refs/heads/cm-14.1" />
+  <project path="external/busybox" name="LineageOS/android_external_busybox" remote="github" revision="9b46b1df013bcf7c0ad4fb31d49adcc1d4a4bc91" upstream="refs/heads/cm-14.1" />
+  <project path="external/sony/boringssl-compat" name="LineageOS/android_external_sony_boringssl-compat" remote="github" revision="3f339d21936ede85b4f1507559c350908ec2ec75" upstream="refs/heads/cm-14.1" />
+  <project path="external/stlport" name="LineageOS/android_external_stlport" remote="github" revision="984b843229e8993571b5d10dad05ec9eae27e129" upstream="refs/heads/cm-14.1" />
+  <project path="packages/resources/devicesettings" name="LineageOS/android_packages_resources_devicesettings" remote="github" revision="f60492cc7a5b190249d2ca9fcd13072be2289cf5" upstream="refs/heads/cm-14.1" />
+  <project path="device/samsung/rossa" name="notnoelchannel2/android_device_samsung_rossa" remote="github" revision="cm-14.1-gprimeltexx" />
+  <project path="kernel/samsung/msm8916" name="notnoelchannel2/android_kernel_samsung_rossa" remote="github" revision="cm-14.1-gprimeltexx" />
+  <project path="device/samsung/msm8916-common" name="notnoelchannel2/android_device_samsung_msm8916-common" remote="github" revision="cm-14.1-gprimeltexx" />
+  <project path="vendor/samsung/rossa" name="notnoelchannel2/android_vendor_samsung_rossa" remote="github" revision="cm-14.1-gprimeltexx" />
+</manifest>

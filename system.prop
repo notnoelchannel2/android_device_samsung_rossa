@@ -1,16 +1,9 @@
-#
-# system.prop for rossa (SM-G360F)
-#
+# CABL
+ro.qualcomm.cabl=2
 
-# Display
-ro.sf.lcd_density=240
-
-# Radio: single-SIM GSM/WCDMA/LTE (the common default is the Sprint CDMA setup)
-ro.telephony.default_network=9
-telephony.lteOnCdmaDevice=0
-persist.radio.add_power_save=1
-persist.radio.apm_sim_not_pwdn=1
-
-# Memory
+# RAM
 ro.config.low_ram=false
-ro.config.zram=true
+ro.config.zram=false
+
+# Screen
+ro.sf.lcd_density=240

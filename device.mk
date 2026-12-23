@@ -1,37 +1,30 @@
-#
-# Copyright (C) 2026 The LineageOS Project
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-#
+$(call inherit-product, vendor/samsung/rossa/rossa-vendor.mk)
+$(call inherit-product, device/samsung/msm8916-common/msm8916.mk)
+$(call inherit-product, vendor/samsung/gprimelte-common/gprimelte-common-vendor.mk)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk)
 
-# Inherit from vendor
-$(call inherit-product-if-exists, vendor/samsung/rossa/rossa-vendor.mk)
+LOCAL_PATH := device/samsung/gprimelte-common
+DEVICE_PACKAGE_OVERLAYS += device/samsung/rossa/overlay $(LOCAL_PATH)/overlay
+include $(LOCAL_PATH)/product/camera.mk
+include $(LOCAL_PATH)/product/doze.mk
+include $(LOCAL_PATH)/product/nfc.mk
+include $(LOCAL_PATH)/product/qcom-media.mk
+include $(LOCAL_PATH)/product/ril.mk
 
-# Inherit from common
-$(call inherit-product, device/samsung/coreprimelte-common/device-common.mk)
+PRODUCT_PROPERTY_OVERRIDES += \
+    telephony.lteOnCdmaDevice=0 \
+    telephony.lteOnGsmDevice=1 \
+    persist.radio.lte_vrte_ltd=1 \
+    ro.telephony.default_network=9
 
 LOCAL_PATH := device/samsung/rossa
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml \
+    frameworks/native/data/etc/android.hardware.audio.low_latency.xml:system/etc/permissions/android.hardware.audio.low_latency.xml \
+    $(LOCAL_PATH)/configs/mixer_paths.xml:system/etc/mixer_paths.xml
 
-# NFC (Samsung N5, SEC_NFC in the kernel)
+# NFC configs
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/configs/nfc/nfcee_access.xml:system/etc/nfcee_access.xml \
 	$(LOCAL_PATH)/configs/nfc/libnfc-sec-hal.conf:system/etc/libnfc-sec-hal.conf \
 	$(LOCAL_PATH)/configs/nfc/libnfc-sec.conf:system/etc/libnfc-brcm.conf
-
-# FM radio (hardware/qcom/fm; BOARD_HAVE_QCOM_FM is set by msm8916-common)
-PRODUCT_PACKAGES += \
-	FM2 \
-	FMRecord \
-	libqcomfm_jni \
-	qcom.fmradio \
-	qcom.fmradio.xml
